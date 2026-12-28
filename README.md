@@ -1,180 +1,189 @@
 # Hospital Appointment System
 
-A RESTful hospital appointment management backend built with **Java 21** and **Spring Boot 3.5.6**. The application provides APIs for patient registration, doctor management, appointment scheduling, appointment lookup, and cancellation.
+A RESTful Hospital Appointment Management System built using **Java 21** and **Spring Boot 3.5.6**. This application provides backend APIs for patient registration, doctor management, appointment booking, appointment retrieval, and cancellation.
 
-## Overview
+## 1. Project Overview
 
-The project follows a layered Spring Boot architecture that separates HTTP handling, business logic, persistence, and domain models. It is a backend/API project and does not include a web-based frontend.
+The Hospital Appointment System is a backend application developed using Spring Boot. It follows a layered architecture that separates controllers, services, repositories, entities, and exception handling.
 
-## Features
+The application allows users to register patients, manage doctors, book appointments, and handle duplicate bookings and invalid appointment IDs with meaningful exception messages.
 
-- Register and retrieve patient records.
-- Add and retrieve doctor records.
-- Book appointments for existing patients and doctors.
-- Retrieve appointments by patient, doctor, and date.
-- Cancel existing appointments.
+## 2. Features
+
+- Register new patients.
+- Retrieve patient records.
+- Register doctors.
+- Retrieve doctor records.
+- Book appointments.
+- View all appointments.
+- Retrieve appointments using appointment IDs.
+- Cancel appointments.
+- Detect duplicate appointment bookings.
+- Handle invalid appointment IDs.
 - Validate incoming request data.
-- Handle application exceptions centrally.
-- Detect duplicate patient records and conflicting appointment bookings.
+- Display meaningful exception messages.
 
-## Technology Stack
+## 3. Technology Stack
 
 | Technology | Purpose |
-| --- | --- |
+|---|---|
 | Java 21 | Programming language |
 | Spring Boot 3.5.6 | Application framework |
-| Spring Web | REST API endpoints |
-| Spring Data JPA | Persistence abstraction |
-| Hibernate | ORM implementation |
-| Jakarta Bean Validation | Request validation |
-| H2 Database | In-memory relational database |
+| Spring Web | REST API development |
+| Spring Data JPA | Database operations |
+| Hibernate | Object-relational mapping |
+| H2 Database | In-memory database |
 | Maven | Dependency and build management |
+| Postman | API testing |
 
-## Project Structure
+## 4. Project Structure
 
 ```text
-src/
-└── main/
-    ├── java/com/hospital/app/
-    │   ├── controller/       # REST API controllers
-    │   ├── entity/           # JPA entities and appointment status
-    │   ├── exception/        # Custom exceptions and global handler
-    │   ├── repository/       # Spring Data repositories
-    │   ├── service/          # Application business logic
-    │   └── HospitalAppointmentApplication.java
-    └── resources/
-        └── application.properties
-docs/
-└── TESTING-SUMMARY.md
-pom.xml
+Hospital-Appointment-System/
+│
+├── docs/
+│   └── TESTING-SUMMARY.md
+│
+├── src/
+│   └── main/
+│       ├── java/com/hospital/app/
+│       │   ├── controller/
+│       │   ├── entity/
+│       │   ├── exception/
+│       │   ├── repository/
+│       │   ├── service/
+│       │   └── HospitalAppointmentApplication.java
+│       │
+│       └── resources/
+│           └── application.properties
+│
+├── .gitignore
+├── README.md
+└── pom.xml
 ```
 
-## Getting Started
-
-### Prerequisites
+## 5. Prerequisites
 
 - JDK 21 or later
-- Apache Maven 3.9+ (or a compatible Maven installation)
+- IntelliJ IDEA or another Java IDE
+- Maven
+- Postman
 
-### Run locally
+## 6. Installation and Setup
 
-Clone the repository:
+### Clone the Repository
 
 ```bash
-git clone https://github.com/shahid-2153/Hospital-Appointment-System.git
-cd Hospital-Appointment-System
+git clone https://github.com/Gurwinder-5281/Hospital-Appointment-System.git
 ```
 
-Start the application:
+### Open Project
+
+Open the downloaded project in IntelliJ IDEA and allow Maven to load the dependencies.
+
+### Run the Application
 
 ```bash
 mvn spring-boot:run
 ```
 
-The API will be available at `http://localhost:8080`.
+The application runs at:
 
-Build the project:
-
-```bash
-mvn clean package
+```text
+http://localhost:8080
 ```
 
-## Database Configuration
+## 7. REST API Endpoints
+
+### Patient APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/patients` | Register a patient |
+| GET | `/api/patients` | Retrieve all patients |
+| GET | `/api/patients/{id}` | Retrieve patient by ID |
+
+### Doctor APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/doctors` | Register a doctor |
+| GET | `/api/doctors` | Retrieve all doctors |
+| GET | `/api/doctors/{id}` | Retrieve doctor by ID |
+
+### Appointment APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/appointments/book?patientId={id}&doctorId={id}` | Book an appointment |
+| GET | `/api/appointments` | Retrieve all appointments |
+| GET | `/api/appointments/{id}` | Retrieve appointment by ID |
+| GET | `/api/appointments/patient/{patientId}` | Retrieve patient appointments |
+| GET | `/api/appointments/doctor/{doctorId}?date=YYYY-MM-DD` | Retrieve doctor appointments by date |
+| PATCH | `/api/appointments/{id}/cancel` | Cancel an appointment |
+
+## 8. Appointment Request Example
+
+**POST:** `/api/appointments/book?patientId=1&doctorId=1`
+
+Request Body:
+
+```json
+{
+  "appointmentDate": "2027-01-15",
+  "appointmentTime": "10:30:00",
+  "reason": "Regular health checkup"
+}
+```
+
+## 9. Exception Handling
+
+The application handles different exceptions, including:
+
+- Duplicate patient registration.
+- Duplicate appointment booking.
+- Invalid patient IDs.
+- Invalid doctor IDs.
+- Invalid appointment IDs.
+- Validation errors.
+
+Meaningful HTTP error responses are returned to help identify problems.
+
+## 10. API Testing
+
+The application APIs were tested using Postman.
+
+The following scenarios were tested:
+
+1. Patient registration.
+2. Doctor registration.
+3. Appointment booking.
+4. Duplicate appointment booking.
+5. Invalid appointment ID.
+6. Appointment retrieval.
+7. Appointment cancellation.
+8. Exception message handling.
+
+Refer to `docs/TESTING-SUMMARY.md` for testing details.
+
+## 11. Database Configuration
 
 The application uses an H2 in-memory database.
 
-| Setting | Value |
-| --- | --- |
-| JDBC URL | `jdbc:h2:mem:hospitaldb` |
-| Username | `sa` |
-| Password | Blank |
-| H2 Console | `http://localhost:8080/h2-console` |
+Database records are temporary and are reset when the application restarts.
 
-The database is in-memory, so records are not retained after the application stops.
+## 12. Future Enhancements
 
-## REST API Reference
+- Add a web-based frontend.
+- Implement user authentication.
+- Add doctor and patient login.
+- Integrate a permanent database.
+- Add appointment notifications.
+- Improve appointment management.
 
-All endpoints are relative to `http://localhost:8080`.
+## 13. Conclusion
 
-### Patients
+The Hospital Appointment System demonstrates the development of RESTful APIs using Java and Spring Boot. It provides essential hospital appointment management operations with validation and exception handling.
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/patients` | Register a patient |
-| `GET` | `/api/patients` | Retrieve all patients |
-| `GET` | `/api/patients/{id}` | Retrieve a patient by ID |
-
-Example request:
-
-```json
-{
-  "fullName": "Aman Sharma",
-  "email": "aman@example.com",
-  "phone": "+91 9876543210"
-}
-```
-
-### Doctors
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/doctors` | Add a doctor |
-| `GET` | `/api/doctors` | Retrieve all doctors |
-| `GET` | `/api/doctors/{id}` | Retrieve a doctor by ID |
-
-Example request:
-
-```json
-{
-  "fullName": "Dr. Meera Singh",
-  "department": "Cardiology",
-  "email": "meera@hospital.com"
-}
-```
-
-### Appointments
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/appointments/book?patientId={id}&doctorId={id}` | Book an appointment |
-| `GET` | `/api/appointments` | Retrieve all appointments |
-| `GET` | `/api/appointments/{id}` | Retrieve an appointment by ID |
-| `GET` | `/api/appointments/patient/{patientId}` | Retrieve a patient's appointments |
-| `GET` | `/api/appointments/doctor/{doctorId}?date=YYYY-MM-DD` | Retrieve a doctor's appointments for a date |
-| `PATCH` | `/api/appointments/{id}/cancel` | Cancel an appointment |
-
-Example appointment request body:
-
-```json
-{
-  "appointmentDate": "2027-01-10",
-  "appointmentTime": "10:30:00",
-  "reason": "Regular check-up"
-}
-```
-
-For booking, provide the patient and doctor IDs as query parameters together with the request body.
-
-## Testing Resources
-
-The repository includes API testing notes covering patient and doctor operations, appointment booking and cancellation, retrieval scenarios, invalid identifiers, and validation cases. See `docs/TESTING-SUMMARY.md` for the available testing summary.
-
-## Current Scope and Limitations
-
-- H2 is configured as an in-memory database; records reset when the application restarts.
-- The project exposes REST APIs only; no frontend interface is included.
-- Appointment conflict checks are implemented in the service layer. A production deployment should additionally enforce slot consistency transactionally at the database level.
-- Authentication, role-based authorization, audit logging, and concurrency-focused booking controls are outside the current implementation.
-
-## Potential Enhancements
-
-- Add authentication and role-based access for administrators, doctors, and patients.
-- Integrate a persistent database such as PostgreSQL or MySQL.
-- Add OpenAPI/Swagger documentation.
-- Introduce integration tests and automated CI checks.
-- Add appointment notifications and reminders.
-- Strengthen booking consistency with database constraints and transaction-level locking.
-
----
-
-**Repository:** [Hospital-Appointment-System](https://github.com/shahid-2153/Hospital-Appointment-System)
+**GitHub Repository:**  
+https://github.com/Gurwinder-5281/Hospital-Appointment-System
